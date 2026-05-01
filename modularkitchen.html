@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modular Kitchen & Furniture | Engineering Living</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Space+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #2F6F73;
+  --bg-dark: #0b2532;
+  --bg-soft: #f4f7f8;
+  --text-dark: #1e2930;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.88);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-soft);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* --- HEADER --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.back-link {
+  font-family: 'Space Mono', monospace;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 10px 24px;
+  border-radius: 50px;
+  transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.back-link:hover {
+  background: var(--white);
+  color: var(--bg-dark);
+}
+
+/* --- HERO SECTION --- */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 90vh;
+  align-items: center;
+  background: var(--bg-dark);
+}
+
+.hero-content {
+  padding: 0 10%;
+  color: var(--white);
+}
+
+.hero-label {
+  font-family: 'Space Mono', monospace;
+  color: var(--primary);
+  font-size: 0.75rem;
+  margin-bottom: 24px;
+  display: block;
+  letter-spacing: 4px;
+  opacity: 0.9;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.hero-content p {
+  font-weight: 300;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-image {
+  height: 100%;
+  /* High-end Minimal Modular Kitchen Imagery */
+  background: #1a1a1a url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2000') center/cover no-repeat;
+  filter: contrast(1.05);
+}
+
+/* --- MODULAR SERVICES --- */
+.services-section {
+  padding: 120px 5%;
+  margin-top: -100px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--glass);
+  backdrop-filter: blur(30px);
+  padding: 60px 45px;
+  border: 1px solid rgba(255,255,255,1);
+  transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:hover {
+  background: var(--white);
+  transform: translateY(-10px);
+  box-shadow: 0 50px 90px rgba(0,0,0,0.06);
+}
+
+.service-card h3 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    opacity: 0.7;
+}
+
+/* --- MANUFACTURING (Process) --- */
+.workflow {
+  padding: 150px 10%;
+  background: var(--white);
+}
+
+.workflow h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  margin-bottom: 100px;
+  text-align: center;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.flow-step h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--primary);
+    margin-bottom: 25px;
+    letter-spacing: 4px;
+}
+
+.flow-step h5 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.flow-step p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.6;
+}
+
+/* --- FOOTER --- */
+footer {
+  background: var(--bg-dark);
+  color: var(--white);
+  padding: 120px 10% 60px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  gap: 80px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 80px;
+}
+
+.footer-nav h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.footer-nav ul { list-style: none; }
+.footer-nav ul li { margin-bottom: 15px; }
+.footer-nav ul li a {
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.4;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+.footer-nav ul li a:hover { opacity: 1; }
+
+.contact-highlight {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+}
+
+.contact-highlight:hover { color: var(--primary); }
+
+.footer-bottom {
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-family: 'Space Mono', monospace;
+  opacity: 0.3;
+}
+
+@media(max-width: 1100px) {
+  .workflow-grid, .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media(max-width: 768px) {
+  .hero-split { grid-template-columns: 1fr; height: auto; }
+  .hero-content { padding: 160px 10% 80px; }
+  .hero-image { display: none; }
+  .workflow-grid, .footer-main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="javascript:history.back()" class="back-link">Return</a>
+</header>
+
+<div class="hero-split">
+  <div class="hero-content">
+    <span class="hero-label">// SYSTEMS & ERGONOMICS</span>
+    <h1>Modular Systems & Furniture</h1>
+    <p>Engineered for high-performance living. Where architectural precision meets factory-grade durability.</p>
+  </div>
+  <div class="hero-image"></div>
+</div>
+
+<section class="services-section">
+  <div class="services-grid">
+    <div class="service-card">
+        <h3>Kitchen Systems</h3>
+        <p>Smart, ergonomic culinary zones featuring water-resistant materials and German-engineered hardware.</p>
+    </div>
+    <div class="service-card">
+        <h3>Wardrobe Units</h3>
+        <p>Highly customized storage solutions with optimized internal hardware for maximum spatial utility.</p>
+    </div>
+    <div class="service-card">
+        <h3>Bespoke Furniture</h3>
+        <p>Factory-finished loose furniture and millwork designed to withstand the rigours of everyday use.</p>
+    </div>
+  </div>
+</section>
+
+<section class="workflow">
+  <h2>Engineering The Build</h2>
+  <div class="workflow-grid">
+    <div class="step flow-step">
+        <h4>PHASE 01</h4>
+        <h5>Scanning</h5>
+        <p>Precision site laser-scanning to ensure millimeter-perfect fitting.</p>
+    </div>
+    <div class="step flow-step">
+        <h4>PHASE 02</h4>
+        <h5>Fabrication</h5>
+        <p>CNC-guided manufacturing in a climate-controlled factory environment.</p>
+    </div>
+    <div class="step flow-step">
+        <h4>PHASE 03</h4>
+        <h5>Quality Audit</h5>
+        <p>Rigorous stress-testing of hardware and finish durability.</p>
+    </div>
+    <div class="step flow-step">
+        <h4>PHASE 04</h4>
+        <h5>Installation</h5>
+        <p>Rapid, dust-free assembly and seamless integration into your space.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-contact-block">
+        <div class="footer-nav">
+            <h4>Technical Inquiries</h4>
+            <a href="mailto:systems@studio.com" class="contact-highlight">systems@studio.com</a>
+            <p style="opacity: 0.4; margin-top: 20px; font-size: 0.9rem;">FACTORY HQ // +1 555 888 2222</p>
+        </div>
+    </div>
+    
+    <div class="footer-nav">
+      <h4>Components</h4>
+      <ul>
+        <li><a href="#">Modular Kitchens</a></li>
+        <li><a href="#">Walk-in Closets</a></li>
+        <li><a href="#">Smart Vanities</a></li>
+        <li><a href="#">Home Office Systems</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-nav">
+      <h4>Plant</h4>
+      <p style="opacity: 0.4; font-size: 0.85rem; line-height: 1.8;">
+        Manufacturing Unit B<br>
+        Tech-Park South<br>
+        Detroit, MI 48201
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ARCHITECTURAL SYSTEMS. ALL RIGHTS RESERVED.</p>
+    <p>HARDWARE WARRANTY // TERMS</p>
+  </div>
+</footer>
+
+</body>
+</html>

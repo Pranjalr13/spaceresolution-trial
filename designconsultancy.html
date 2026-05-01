@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architectural Design Consultancy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Space+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #2F6F73;
+  --bg-dark: #0b2532;
+  --bg-soft: #f4f7f8;
+  --text-dark: #1e2930;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.85);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-soft);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* --- HEADER --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.back-link {
+  font-family: 'Space Mono', monospace;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 10px 24px;
+  border-radius: 50px;
+  transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.back-link:hover {
+  background: var(--white);
+  color: var(--bg-dark);
+  transform: translateX(-5px);
+}
+
+/* --- HERO SECTION --- */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  height: 90vh;
+  align-items: center;
+  background: var(--bg-dark);
+}
+
+.hero-content {
+  padding: 0 10%;
+  color: var(--white);
+}
+
+.hero-label {
+  font-family: 'Space Mono', monospace;
+  color: var(--primary);
+  font-size: 0.75rem;
+  margin-bottom: 24px;
+  display: block;
+  letter-spacing: 4px;
+  opacity: 0.8;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+
+.hero-content p {
+  font-weight: 300;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.hero-image {
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000') center/cover no-repeat;
+  filter: contrast(1.1) grayscale(30%);
+}
+
+/* --- CONSULTANCY SERVICES --- */
+.services-section {
+  padding: 120px 5%;
+  margin-top: -100px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  padding: 60px 45px;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.service-card:hover {
+  background: var(--white);
+  transform: translateY(-15px);
+  box-shadow: 0 40px 80px rgba(11, 37, 50, 0.08);
+}
+
+.service-card h3 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 1.8rem;
+  margin-bottom: 20px; 
+  color: var(--bg-dark);
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    opacity: 0.7;
+}
+
+/* --- METHODOLOGY (Process) --- */
+.methodology {
+  padding: 150px 10%;
+  background: var(--white);
+}
+
+.methodology h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  margin-bottom: 100px;
+  max-width: 800px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+}
+
+.method-step h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--primary);
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+.method-step h5 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.method-step p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.6;
+}
+
+/* --- FOOTER --- */
+footer {
+  background: var(--bg-dark);
+  color: var(--white);
+  padding: 120px 10% 60px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 100px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 80px;
+}
+
+.footer-nav h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.footer-nav ul { list-style: none; }
+.footer-nav ul li { margin-bottom: 15px; }
+.footer-nav ul li a {
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.4;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+.footer-nav ul li a:hover { opacity: 1; color: var(--primary); }
+
+.contact-call {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.contact-call:hover { color: var(--primary); }
+
+.footer-bottom {
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-family: 'Space Mono', monospace;
+  opacity: 0.3;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 1100px) {
+  .method-grid, .footer-main { grid-template-columns: 1fr 1fr; gap: 50px; }
+}
+
+@media(max-width: 768px) {
+  .hero-split { grid-template-columns: 1fr; height: auto; }
+  .hero-content { padding: 160px 10% 80px; }
+  .hero-image { display: none; }
+  .method-grid, .footer-main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="javascript:history.back()" class="back-link">Return</a>
+</header>
+
+<div class="hero-split">
+  <div class="hero-content">
+    <span class="hero-label">// STRATEGIC ADVISORY</span>
+    <h1>Design Consultancy & Strategy</h1>
+    <p>Providing intellectual clarity and technical expertise for large-scale architectural and interior developments.</p>
+  </div>
+  <div class="hero-image"></div>
+</div>
+
+<section class="services-section">
+  <div class="services-grid">
+    <div class="service-card">
+        <h3>Feasibility Studies</h3>
+        <p>Comprehensive analysis of spatial potential, regulatory constraints, and project viability.</p>
+    </div>
+    <div class="service-card">
+        <h3>Concept Strategy</h3>
+        <p>Developing high-level design narratives that align with commercial and aesthetic goals.</p>
+    </div>
+    <div class="service-card">
+        <h3>Technical Audit</h3>
+        <p>Reviewing architectural specifications to ensure structural integrity and material efficiency.</p>
+    </div>
+  </div>
+</section>
+
+<section class="methodology">
+  <h2>The Strategic Framework</h2>
+  <div class="method-grid">
+    <div class="step method-step">
+        <h4>STAGE 01</h4>
+        <h5>Appraisal</h5>
+        <p>Deep-dive analysis into the project's site, context, and future objectives.</p>
+    </div>
+    <div class="step method-step">
+        <h4>STAGE 02</h4>
+        <h5>Synthesis</h5>
+        <p>Merging technical data with creative vision to form a unified direction.</p>
+    </div>
+    <div class="step method-step">
+        <h4>STAGE 03</h4>
+        <h5>Optimization</h5>
+        <p>Refining systems and spatial flows for maximum human and economic impact.</p>
+    </div>
+    <div class="step method-step">
+        <h4>STAGE 04</h4>
+        <h5>Governance</h5>
+        <p>Overseeing the integrity of the design through to its final physical completion.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-contact-block">
+        <div class="footer-nav">
+            <h4>Global Inquiries</h4>
+            <a href="mailto:consultancy@studio.com" class="contact-call">consultancy@studio.com</a>
+            <p style="opacity: 0.4; margin-top: 20px; font-size: 0.9rem; letter-spacing: 1px;">STRATEGY OFFICE // +1 555 999 0000</p>
+        </div>
+    </div>
+    
+    <div class="footer-nav">
+      <h4>Sectors</h4>
+      <ul>
+        <li><a href="#">Hospitality Strategy</a></li>
+        <li><a href="#">Commercial Development</a></li>
+        <li><a href="#">Private Residential</a></li>
+        <li><a href="#">Urban Infrastructure</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-nav">
+      <h4>Bureau</h4>
+      <p style="opacity: 0.4; font-size: 0.85rem; line-height: 1.8;">
+        Central Business District<br>
+        Tower II, Level 42<br>
+        London, UK EC1A
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ADVISORY GROUP. ALL RIGHTS RESERVED.</p>
+    <p>CONFIDENTIALITY // TERMS</p>
+  </div>
+</footer>
+
+</body>
+</html>

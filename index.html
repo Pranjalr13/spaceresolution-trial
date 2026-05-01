@@ -1,0 +1,825 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Revolution | Premium Interior Design</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#2F6F73;
+  --bg-dark:#0b2532;
+  --bg-soft:#f4f7f8;
+  --card:#ffffff;
+  --text-dark:#1e2930;
+  --text-light:#eaf6f6;
+  --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg-soft);
+  color:var(--text-dark);
+  line-height:1.6;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,.logo{
+  font-family:'Playfair Display',serif;
+}
+
+/* --- ANIMATION CLASSES --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: var(--transition);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 8%;
+  background:rgba(11,37,50,.85);
+  backdrop-filter: blur(15px);
+  transition: padding 0.3s ease;
+}
+
+header.scrolled {
+    padding: 15px 8%;
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:700;
+  color:#fff;
+  letter-spacing: -0.5px;
+}
+.logo span{color:var(--primary)}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:35px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--text-light);
+  font-weight:500;
+  font-size:.95rem;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #fff;
+}
+
+.btn-sm {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.menu-btn{
+  display:none;
+  font-size:1.6rem;
+  cursor:pointer;
+  color:#fff;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  padding:140px 8% 80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  background:
+    linear-gradient(rgba(11,37,50,.7),rgba(11,37,50,.8)),
+    url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=2000');
+  background-size:cover;
+  background-position:center;
+  background-attachment: fixed;
+}
+
+.hero-content{
+  max-width:950px;
+  animation: fadeInScale 1.2s ease-out;
+}
+
+.hero .label {
+    display: inline-block;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.hero h1{
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  margin-bottom:30px;
+  line-height: 1.1;
+}
+
+.hero h1 span{color:var(--primary)}
+
+.hero p{
+  font-size:1.25rem;
+  margin-bottom:50px;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-hero{
+  padding:16px 36px;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:600;
+  transition: var(--transition);
+}
+
+.btn-p{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn-p:hover {
+    background: #255a5d;
+    transform: translateY(-3px);
+}
+
+.btn-s{
+  border:1.5px solid #fff;
+  color:#fff;
+}
+
+.btn-s:hover {
+    background: #fff;
+    color: var(--bg-dark);
+}
+
+/* SECTIONS COMMON */
+section {
+    padding: 140px 8%;
+}
+
+/* ABOUT */
+.about-section{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:100px;
+  align-items:center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--primary);
+    z-index: -1;
+    border-radius: 20px;
+}
+
+.about-image img{
+  width:100%;
+  height:600px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.15);
+}
+
+.about-tag{
+  color:var(--primary);
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:.85rem;
+}
+
+.about-content h2{
+  font-size:3.2rem;
+  margin:20px 0 30px;
+  line-height:1.2;
+}
+
+.about-content h2 span{ color:var(--primary); }
+
+.about-content p{
+  margin-bottom:20px;
+  font-size: 1.05rem;
+  color:#4b5c63;
+}
+
+.about-features{
+  margin:40px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  font-size:.95rem;
+  font-weight: 500;
+}
+
+.about-btn{
+  display:inline-block;
+  padding:14px 30px;
+  background:var(--primary);
+  color:#fff;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:600;
+  transition: var(--transition);
+}
+
+/* SERVICES */
+.services{
+  background:#ffffff;
+  text-align:center;
+}
+
+.section-tag {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-title{
+  font-size:3rem;
+  margin:15px 0 70px;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:30px;
+}
+
+.service-card{
+  background:var(--bg-soft);
+  padding:40px 30px;
+  border-radius:20px;
+  text-align:left;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.service-card:hover{
+  transform:translateY(-15px);
+  background: #fff;
+  border-color: #eee;
+  box-shadow:0 20px 40px rgba(0,0,0,0.06);
+}
+
+.service-card .icon{
+  width:60px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border-radius:15px;
+  font-size:1.8rem;
+  margin-bottom:25px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.service-card h4{
+  font-size:1.2rem;
+  margin-bottom:15px;
+}
+
+.service-card p{
+  font-size:.95rem;
+  color:#5c6b70;
+  margin-bottom:20px;
+}
+
+.service-card a{
+  font-size:.9rem;
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* PORTFOLIO */
+.portfolio{
+  text-align:center;
+}
+
+.portfolio-grid{
+  margin:60px 0;
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:25px;
+}
+
+.portfolio-item {
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.portfolio-grid img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  transition: transform 0.8s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+/* TESTIMONIALS */
+.testimonials{
+  text-align:center;
+  background: #fff;
+}
+
+.testi-grid{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:40px;
+}
+
+.testi-card{
+  background:var(--bg-soft);
+  padding:50px 40px;
+  border-radius:24px;
+  transition: var(--transition);
+}
+
+.testi-card:hover{
+  transform: scale(1.03);
+  background: #fdfdfd;
+}
+
+.stars{
+  color:var(--primary);
+  margin-bottom:20px;
+  font-size: 1.2rem;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+  background:#fff;
+  text-align:center;
+}
+
+.contact-container{
+  max-width:900px;
+  margin:auto;
+}
+
+.contact-form{
+  margin-top:50px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #e2e8ea;
+  border-radius:6px;
+  font-family:'Inter',sans-serif;
+  font-size:.95rem;
+  outline:none;
+  transition:.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color:var(--primary);
+}
+
+.contact-form textarea{
+  grid-column:span 2;
+  resize:none;
+  height:140px;
+}
+
+.contact-form button{
+  grid-column:span 2;
+  padding:14px;
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  font-weight:600;
+  border-radius:6px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.contact-form button:hover{
+  background:#255a5d;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .contact-form{
+    grid-template-columns:1fr;
+  }
+
+  .contact-form textarea,
+  .contact-form button{
+    grid-column:span 1;
+  }
+}
+
+/* FOOTER */
+.footer{
+  background:var(--bg-dark);
+  color:#cfe3e6;
+  padding:100px 8% 40px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:1.5fr 0.8fr 0.8fr 1.2fr;
+  gap:80px;
+  margin-bottom:80px;
+}
+
+.footer-brand .logo { margin-bottom: 25px; display: block;}
+
+.footer-brand p{
+  margin-top:20px;
+  line-height: 1.8;
+}
+
+.footer-links h4,
+.footer-contact h4{
+  color:#fff;
+  margin-bottom:30px;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+.footer-links a{
+  display:block;
+  text-decoration:none;
+  color:#cfe3e6;
+  margin-bottom:15px;
+  transition:.3s;
+}
+
+.footer-links a:hover{
+  color:var(--primary);
+  padding-left: 8px;
+}
+
+.footer-contact p { margin-bottom: 15px; }
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding-top:40px;
+  text-align:center;
+  font-size:.9rem;
+  color: #6a8c92;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+    .services-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .footer-container { grid-template-columns: 1fr 1fr; gap: 50px; }
+}
+
+@media(max-width:900px){
+  header { padding: 20px 5%; }
+  .menu-btn{display:block}
+  .nav-contact, nav { display: none; }
+
+  nav.active{
+    display:flex;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    background:var(--bg-dark);
+    padding:50px 0;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  nav.active ul { flex-direction: column; text-align: center; }
+
+  .about-section{
+    grid-template-columns:1fr;
+    gap: 50px;
+    text-align:center;
+  }
+
+  .about-content p { margin-inline: auto; }
+  .about-image img { height: 400px; }
+  .hero h1 { font-size: 3rem; }
+}
+
+@media(max-width:600px){
+  .services-grid, .portfolio-grid, .testi-grid, .footer-container { grid-template-columns: 1fr; }
+  section { padding: 80px 5%; }
+  .hero-btns { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="logo">Space<span>Revolution</span></div>
+
+  <nav id="nav-menu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Projects</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-contact">
+    <span>📞 +1 (234) 567-890</span>
+    <a href="#contact" class="btn-sm">Free Estimate</a>
+  </div>
+
+  <div class="menu-btn">☰</div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <span class="label">PREMIUM INTERIOR DESIGN</span>
+    <h1>Transform Your Space Into Something <span>Extraordinary</span></h1>
+    <p>
+      We craft beautiful, functional spaces that reflect your personality and enhance your lifestyle.
+      From concept to completion, experience the art of thoughtful design.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-hero btn-p">Get Free Estimate →</a>
+      <a href="#portfolio" class="btn-hero btn-s">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-section reveal">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800" alt="Interior Design">
+  </div>
+
+  <div class="about-content">
+    <span class="about-tag">ABOUT US</span>
+    <h2>We Create Spaces That<br><span>Define Your Lifestyle</span></h2>
+    <p>At Space Revolution, we blend modern aesthetics with functional design to craft interiors that feel elegant, personal, and timeless.</p>
+    <p>Every project is thoughtfully designed to reflect your vision while maintaining the highest standards of quality and detail.</p>
+    
+    <div class="about-features">
+      <div>✔ Tailored Design Solutions</div>
+      <div>✔ Seamless Project Execution</div>
+      <div>✔ Premium Materials</div>
+      <div>✔ Transparent Process</div>
+   </section>
+
+<section id="services" class="services">
+  <span class="section-tag reveal">OUR SERVICES</span>
+  <h2 class="section-title reveal">What We Offer</h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="icon">📐</div>
+      <h4>Design</h4>
+      <p>Precise 2D drawings and high-quality 3D visualizations.</p>
+      <a href="design.html">Learn More →</a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="icon">🧭</div>
+      <h4>Design Consultancy</h4>
+      <p>Expert guidance on layouts, materials, and execution.</p>
+      <a href="designconsultancy.html">Learn More →</a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="icon">🏗️</div>
+      <h4>Turnkey Solutions</h4>
+      <p>Complete project handling from concept to final execution.</p>
+      <a href="turnkeysolutions.html">Learn More →</a>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="icon">🍽️</div>
+      <h4>Modular Kitchen & Furniture</h4>
+      <p>Factory-built solutions with seamless on-site installation.</p>
+      <a href="modularkitchen.html">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+  <span style="color: var(--primary); font-weight: 700; letter-spacing: 2px;" class="reveal">OUR PORTFOLIO</span>
+  <h2 class="reveal" style="margin: 15px 0 20px; font-size: 2.5rem;">Featured Projects</h2>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1556912177-859416b923e1?q=80&w=600" alt="Kitchen"></div>
+    <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=600" alt="Bedroom"></div>
+    <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600" alt="Office"></div>
+    <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=600" alt="Dining"></div>
+  </div>
+
+  <a href="#" class="btn-hero btn-s reveal" style="color:var(--text-dark); border-color:#ddd; display: inline-block;">
+    View All Projects →
+  </a>
+</section>
+
+<section id="blog" class="testimonials">
+  <span style="color: var(--primary); font-weight: 700; letter-spacing: 2px;" class="reveal">TESTIMONIALS</span>
+  <h2 class="reveal" style="margin: 15px 0 20px; font-size: 2.5rem;">What Our Clients Say</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"ArtisanHome transformed our outdated kitchen into a modern masterpiece. The attention to detail was impeccable."</p>
+      <div style="margin-top: 25px;">
+          <strong>Sarah Mitchell</strong><br>
+          <small>Homeowner, Brooklyn</small>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Working with their team was an absolute pleasure. They understood our vision perfectly."</p>
+      <div style="margin-top: 25px;">
+          <strong>Michael Chen</strong><br>
+          <small>Property Developer</small>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"The 3D designs helped us visualize exactly what our home would look like. No surprises, just beautiful results."</p>
+      <div style="margin-top: 25px;">
+          <strong>Emily Rodriguez</strong><br>
+          <small>Homeowner, Manhattan</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+
+  <span class="section-tag reveal">CONTACT US</span>
+  <h2 class="section-title reveal">Let’s <span style="color:var(--primary)">Start Your Project</span></h2>
+
+  <div class="contact-container">
+
+    <form class="contact-form reveal">
+
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+
+      <input type="text" placeholder="Phone Number">
+      <input type="text" placeholder="Project Type">
+
+      <textarea placeholder="Tell us about your project..." required></textarea>
+
+      <button type="submit">Send Message →</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="logo">Space<span>Revolution</span></div>
+      <p>We design modern, elegant interiors that transform everyday spaces into inspiring environments.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Services</h4>
+      <a href="#design.html">Design</a>
+      <a href="#designconsultancy.html">Design Consultancy</a>
+      <a href="#turnkeysolutions.html">Turnkey Solutions</a>
+      <a href="#modularkitchen">Modular Kitchen</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📍 New York, USA</p>
+      <p>📞 +1 (234) 567-890</p>
+      <p>✉️ hello@spacerevolution.com</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Space Revolution. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu Toggle
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.querySelector('#nav-menu');
+  menuBtn.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+
+  // Header Scroll Effect
+  window.addEventListener('scroll', () => {
+      const header = document.querySelector('#main-header');
+      if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+      } else {
+          header.classList.remove('scrolled');
+      }
+  });
+
+  // Reveal on Scroll Logic
+  const observerOptions = {
+      threshold: 0.1
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+          if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+          }
+      });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
